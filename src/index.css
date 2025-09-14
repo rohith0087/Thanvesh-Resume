@@ -1,0 +1,307 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Cyberpunk Portfolio Design System - Dark Mode First */
+
+@layer base {
+  :root {
+    /* Cyberpunk Dark Theme - Primary Palette */
+    --background: 220 27% 4%;
+    --background-secondary: 220 20% 8%;
+    --background-tertiary: 220 15% 12%;
+    --foreground: 180 100% 90%;
+
+    /* Cyber Accent Colors */
+    --cyber-teal: 180 100% 50%;
+    --cyber-teal-muted: 180 80% 40%;
+    --cyber-teal-dark: 180 100% 30%;
+    --cyber-red: 0 100% 65%;
+    --cyber-red-muted: 0 80% 45%;
+    --cyber-purple: 270 100% 70%;
+    --cyber-blue: 220 100% 60%;
+    
+    /* Semantic Tokens */
+    --primary: 180 100% 50%;
+    --primary-foreground: 220 27% 4%;
+    --primary-glow: 180 100% 60%;
+    
+    --secondary: 220 15% 12%;
+    --secondary-foreground: 180 100% 90%;
+    
+    --accent: 0 100% 65%;
+    --accent-foreground: 220 27% 4%;
+    --accent-glow: 0 100% 75%;
+    
+    --muted: 220 10% 25%;
+    --muted-foreground: 220 10% 60%;
+    
+    --card: 220 20% 8%;
+    --card-foreground: 180 100% 90%;
+    --card-border: 220 15% 15%;
+    
+    --border: 220 15% 15%;
+    --input: 220 15% 12%;
+    --ring: 180 100% 50%;
+    
+    /* Glow Effects */
+    --glow-primary: 0 0 20px hsl(var(--primary) / 0.5);
+    --glow-accent: 0 0 20px hsl(var(--accent) / 0.5);
+    --glow-subtle: 0 0 10px hsl(var(--primary) / 0.3);
+    
+    /* Gradients */
+    --gradient-cyber: linear-gradient(135deg, hsl(var(--cyber-teal)) 0%, hsl(var(--cyber-purple)) 50%, hsl(var(--cyber-red)) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--cyber-blue)) 100%);
+    --gradient-surface: linear-gradient(145deg, hsl(var(--background-secondary)) 0%, hsl(var(--background-tertiary)) 100%);
+    
+    /* Animation Variables */
+    --animation-speed: 0.3s;
+    --animation-curve: cubic-bezier(0.4, 0, 0.2, 1);
+    
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-inter antialiased;
+    background-image: 
+      radial-gradient(circle at 25% 25%, hsl(var(--cyber-teal) / 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 75% 75%, hsl(var(--cyber-red) / 0.1) 0%, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-background-secondary;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary/50 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary/70;
+  }
+
+  /* Text selection */
+  ::selection {
+    @apply bg-primary/30 text-foreground;
+  }
+}
+
+@layer components {
+  /* Cyber Glow Effects */
+  .cyber-glow {
+    box-shadow: var(--glow-primary);
+    transition: box-shadow var(--animation-speed) var(--animation-curve);
+  }
+
+  .cyber-glow:hover {
+    box-shadow: 
+      var(--glow-primary),
+      0 0 30px hsl(var(--primary) / 0.4),
+      inset 0 1px 0 hsl(var(--primary) / 0.2);
+  }
+
+  .cyber-glow-accent {
+    box-shadow: var(--glow-accent);
+  }
+
+  .cyber-glow-accent:hover {
+    box-shadow: 
+      var(--glow-accent),
+      0 0 30px hsl(var(--accent) / 0.4);
+  }
+
+  /* Cyber Border Animation */
+  .cyber-border {
+    position: relative;
+    border: 1px solid hsl(var(--border));
+    background: linear-gradient(145deg, hsl(var(--card)) 0%, hsl(var(--background-secondary)) 100%);
+  }
+
+  .cyber-border::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    padding: 1px;
+    background: var(--gradient-cyber);
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity var(--animation-speed) var(--animation-curve);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: xor;
+    pointer-events: none;
+  }
+
+  .cyber-border:hover::before {
+    opacity: 1;
+  }
+
+  /* Animated Background Particles */
+  .particles-bg {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .particles-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+      radial-gradient(2px 2px at 20px 30px, hsl(var(--primary) / 0.3), transparent),
+      radial-gradient(2px 2px at 40px 70px, hsl(var(--accent) / 0.2), transparent),
+      radial-gradient(1px 1px at 90px 40px, hsl(var(--cyber-purple) / 0.3), transparent);
+    background-size: 120px 120px;
+    animation: float 20s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  /* Neural Network Animation */
+  .neural-network {
+    position: relative;
+  }
+
+  .neural-network::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      linear-gradient(90deg, transparent 24%, hsl(var(--primary) / 0.1) 25%, hsl(var(--primary) / 0.1) 26%, transparent 27%, transparent 74%, hsl(var(--primary) / 0.1) 75%, hsl(var(--primary) / 0.1) 76%, transparent 77%, transparent),
+      linear-gradient(hsl(var(--primary) / 0.1) 50%, transparent 50%);
+    background-size: 120px 120px;
+    animation: matrix 15s linear infinite;
+    pointer-events: none;
+    opacity: 0.3;
+  }
+
+  /* Text Glow Effect */
+  .text-glow {
+    text-shadow: 
+      0 0 10px hsl(var(--primary) / 0.8),
+      0 0 20px hsl(var(--primary) / 0.6),
+      0 0 30px hsl(var(--primary) / 0.4);
+  }
+
+  .text-glow-accent {
+    text-shadow: 
+      0 0 10px hsl(var(--accent) / 0.8),
+      0 0 20px hsl(var(--accent) / 0.6);
+  }
+
+  /* Hover Scale Animation */
+  .hover-lift {
+    transition: transform var(--animation-speed) var(--animation-curve);
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-4px) scale(1.02);
+  }
+
+  /* Pulse Animation */
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite alternate;
+  }
+
+  /* Typing Animation */
+  .typing-animation {
+    overflow: hidden;
+    border-right: 2px solid hsl(var(--primary));
+    white-space: nowrap;
+    animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+  }
+}
+
+@layer utilities {
+  .bg-gradient-cyber {
+    background: var(--gradient-cyber);
+  }
+
+  .bg-gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .bg-gradient-surface {
+    background: var(--gradient-surface);
+  }
+
+  .text-gradient-cyber {
+    background: var(--gradient-cyber);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.8s ease-out forwards;
+  }
+
+  .animate-glow-pulse {
+    animation: glowPulse 2s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(180deg); }
+}
+
+@keyframes matrix {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-120px); }
+}
+
+@keyframes pulse-glow {
+  0% { box-shadow: 0 0 5px hsl(var(--primary) / 0.5); }
+  100% { box-shadow: 0 0 20px hsl(var(--primary) / 0.8), 0 0 30px hsl(var(--primary) / 0.6); }
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent; }
+  50% { border-color: hsl(var(--primary)); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(50px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glowPulse {
+  0% { box-shadow: 0 0 5px hsl(var(--primary) / 0.3); }
+  100% { box-shadow: 0 0 20px hsl(var(--primary) / 0.8), 0 0 40px hsl(var(--primary) / 0.5); }
+}
+
